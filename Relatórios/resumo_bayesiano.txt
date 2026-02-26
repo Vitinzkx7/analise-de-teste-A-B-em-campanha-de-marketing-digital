@@ -1,0 +1,40 @@
+
+RESUMO DA ANÁLISE BAYESIANA:
+
+1. TAXA DE CONVERSÃO (com Priori Beta(1,1) não informativa):
+   - Média posterior: 1.30%
+   - Desvio padrão posterior: 0.36%
+   - IC 95% de credibilidade: [0.69%, 
+                                2.08%]
+   - Probabilidade de taxa < 2%: 96.27%
+
+2. MÉDIA DE ANÚNCIOS (via MCMC):
+   - Média posterior: 25.68
+   - IC 95%: [23.00, 28.54]
+   - R-hat (convergência): 1.0000
+
+3. COMPARAÇÃO ENTRE GRUPOS:
+   - Diferença média (Convertidos - Não Convertidos): 49.77
+   - IC 95%: [16.95, 83.04]
+   - Probabilidade de diferença > 0: 99.80%
+
+4. EFEITO DO TOTAL DE ANÚNCIOS NA CONVERSÃO:
+   - β (coeficiente): 0.5430
+   - Odds Ratio: 1.7212
+   - IC 95% OR: [1.3813, 
+                  2.2100]
+   - Probabilidade de OR > 1: 100.00%
+
+5. ANÁLISE DE SENSIBILIDADE:
+   - A posterior é robusta para diferentes prioris (variação < 0.20%)
+   - A priori tem maior impacto quando os dados são escassos
+
+6. PREVISÃO:
+   - Probabilidade preditiva de conversão: 1.20%
+   - Nova observação tem 1.20% de chance de ser conversão
+
+INTERPRETAÇÃO BAYESIANA:
+- Diferente da estatística frequentista, temos distribuições completas de probabilidade
+- Podemos fazer afirmações diretas como "há 99.80% de chance de a média dos convertidos ser maior"
+- Os intervalos de credibilidade têm interpretação probabilística direta
+- A análise de sensibilidade mostra o impacto das crenças prévias nos resultados

@@ -1,0 +1,101 @@
+
+RELATÓRIO COMPLETO - MODELOS DE DEEP LEARNING
+
+1. CONFIGURAÇÃO DO AMBIENTE:
+   - TensorFlow: 2.20.0
+   - Keras: 3.13.2
+   - GPU disponível: Não
+   - Número de GPUs: 0
+
+2. DADOS UTILIZADOS:
+   - Total de registros: 1000
+   - Features utilizadas: 7
+   - Features: ['total_ads', 'most_ads_hour', 'most_ads_day_encoded', 'log_total_ads', 'ads_por_hora', 'hora_seno', 'hora_cosseno']
+   - Divisão dos dados:
+     * Treino: 700 amostras
+     * Validação: 150 amostras
+     * Teste: 150 amostras
+
+3. ARQUITETURAS IMPLEMENTADAS:
+   A. Modelo Base:
+      - 3 camadas densas com regularização L2
+      - Batch Normalization
+      - Dropout (0.3)
+      - Total de parâmetros: 3,585
+
+   B. Modelo Profundo:
+      - 5 camadas densas com conexões residuais
+      - Batch Normalization
+      - Dropout progressivo
+      - Total de parâmetros: 46,337
+
+   C. Modelo Wide & Deep:
+      - Combinação de path linear e não linear
+      - 4 camadas densas
+      - Total de parâmetros: 5,297
+
+4. DESEMPENHO DOS MODELOS (CONJUNTO DE TESTE):
+
+   Base:
+     - Acurácia: 0.8467
+     - AUC: 0.8818
+     - Precisão: 0.0435
+     - Recall: 0.5000
+     - F1-Score: 0.0800
+   Profundo:
+     - Acurácia: 0.8933
+     - AUC: 0.5422
+     - Precisão: 0.0625
+     - Recall: 0.5000
+     - F1-Score: 0.1111
+   Wide & Deep:
+     - Acurácia: 0.7867
+     - AUC: 0.9054
+     - Precisão: 0.0588
+     - Recall: 1.0000
+     - F1-Score: 0.1111
+
+5. MELHOR MODELO:
+   - Modelo: Profundo
+   - F1-Score: 0.1111
+   - AUC-ROC: 0.5422
+
+6. ENSEMBLE:
+   - F1-Score do ensemble: 0.0870
+   - AUC-ROC do ensemble: 0.8547
+   - O ensemble não supera o melhor modelo individual
+
+7. VALIDAÇÃO CRUZADA (5-fold):
+   - AUC médio: 0.8889
+   - Desvio padrão: 0.0769
+   - Intervalo de confiança: [0.7351, 1.0428]
+
+8. ARQUIVOS GERADOS NA PASTA 'Modelos DL':
+   - modelos_treinados/
+     * modelo_base.keras
+     * modelo_profundo.keras
+     * modelo_wide_deep.keras
+     * melhor_modelo.keras
+     * saved_model/ (formato TensorFlow Serving)
+
+   - preprocessamento/
+     * scaler.pkl
+     * features.pkl
+     * label_encoder_dia.pkl
+
+   - resultados/
+     * curvas_treinamento.png
+     * comparacao_metricas.png
+     * matrizes_confusao.png
+     * curvas_roc.png
+     * comparacao_modelos.csv
+
+9. FUNÇÃO DE PREVISÃO DISPONÍVEL:
+   - prever_novos_usuarios(modelo, scaler, features, novos_dados)
+   - Retorna DataFrame com probabilidades e previsões
+
+10. RECOMENDAÇÕES PARA PRODUÇÃO:
+    - Utilizar o modelo Profundo para inferência
+    - Considerar ensemble para maior robustez
+    - Monitorar drift dos dados e re-treinar periodicamente
+    - Implementar validação contínua das previsões

@@ -1,0 +1,35 @@
+
+ANÁLISE INFERENCIAL - PRINCIPAIS CONCLUSÕES:
+
+1. NORMALIDADE DOS DADOS:
+   - Os dados de total_ads NÃO seguem distribuição normal (p < 0.001)
+   - Recomendação: Utilizar testes não paramétricos para análises robustas
+
+2. TAXA DE CONVERSÃO:
+   - Taxa observada: 1.20%
+   - IC 95%: [0.69%, 2.09%]
+   - Há evidência de diferença significativa em relação à taxa esperada de 2%
+
+3. COMPARAÇÃO ENTRE GRUPOS (Convertidos vs Não Convertidos):
+   - Há diferença significativa na média de anúncios (teste t: p = 0.0343)
+   - Há diferença significativa nas distribuições (Mann-Whitney: p = 0.0000)
+   - Tamanho do efeito (Cohen's d): 0.9517 (grande)
+
+4. ASSOCIAÇÕES:
+   - Dia da semana vs Conversão: Não há associação significativa (Qui²: p = 0.5855)
+   - total_ads vs converted: Correlação 0.255 (p = 0.0000)
+   - most_ads_hour vs converted: Correlação 0.003
+
+5. MODELO DE REGRESSÃO LOGÍSTICA:
+   - Variáveis mais importantes na previsão de conversão:
+     dia_Thursday (coef=-2.57), total_ads (coef=2.03), dia_Friday (coef=1.04)
+
+6. PODER ESTATÍSTICO:
+   - Poder do teste: 0.9055
+   - Poder adequado (≥ 0.8)
+
+RECOMENDAÇÕES PRÁTICAS:
+1. Não há evidência de que o dia da semana influencie a conversão
+2. Focar em aumentar o número de anúncios, pois há correlação positiva com conversão
+3. Considerar análises mais aprofundadas com segmentação de usuários
+4. Realizar teste A/B controlado para validar causalidade

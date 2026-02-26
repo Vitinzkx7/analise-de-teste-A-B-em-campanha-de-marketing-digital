@@ -1,0 +1,20 @@
+RESUMO EXECUTIVO - ANÁLISE ESTATÍSTICA DESCRITIVA
+==================================================
+
+Data da análise: 2026-02-26 13:24:52
+Total de registros: 1000
+Total de variáveis: 6
+
+PRINCIPAIS MÉTRICAS:
+- Taxa de conversão: 1.20%
+- Média de anúncios: 25.55
+- Mediana de anúncios: 12.00
+- Desvio padrão (anúncios): 44.91
+
+DISTRIBUIÇÃO POR GRUPO:
+
+PSA:
+  - Usuários: 1000
+  - Conversões: 12
+  - Taxa de conversão: 1.20%
+  - Média de anúncios: 25.55

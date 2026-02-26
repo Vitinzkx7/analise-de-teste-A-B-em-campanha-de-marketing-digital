@@ -1,0 +1,110 @@
+
+RELATÓRIO COMPLETO - MODELOS DE MACHINE LEARNING E IA
+
+1. DADOS UTILIZADOS:
+   - Total de registros: 1000
+   - Features originais: 6
+   - Features criadas: log_total_ads, ads_por_hora, hora_categoria
+   - Target: converted (conversão)
+
+2. MODELOS DE CLASSIFICAÇÃO TESTADOS:
+   - Regressão Logística
+   - Árvore de Decisão
+   - Random Forest
+   - Gradient Boosting
+   - XGBoost
+   - SVM
+   - KNN
+
+3. DESEMPENHO DOS MODELOS (MÉTRICAS NO TESTE):
+
+   Regressão Logística:
+     - Acurácia: 0.7950
+     - Precisão: 0.0465
+     - Recall: 1.0000
+     - F1-Score: 0.0889
+     - AUC-ROC: 0.9495
+   Árvore de Decisão:
+     - Acurácia: 0.8350
+     - Precisão: 0.0571
+     - Recall: 1.0000
+     - F1-Score: 0.1081
+     - AUC-ROC: 0.9217
+   Random Forest:
+     - Acurácia: 0.9900
+     - Precisão: 0.0000
+     - Recall: 0.0000
+     - F1-Score: 0.0000
+     - AUC-ROC: 0.9899
+   Gradient Boosting:
+     - Acurácia: 0.9900
+     - Precisão: 0.0000
+     - Recall: 0.0000
+     - F1-Score: 0.0000
+     - AUC-ROC: 0.9091
+   XGBoost:
+     - Acurácia: 0.9550
+     - Precisão: 0.1111
+     - Recall: 0.5000
+     - F1-Score: 0.1818
+     - AUC-ROC: 0.9596
+   SVM:
+     - Acurácia: 0.8700
+     - Precisão: 0.0714
+     - Recall: 1.0000
+     - F1-Score: 0.1333
+     - AUC-ROC: 0.9773
+   KNN:
+     - Acurácia: 0.9900
+     - Precisão: 0.0000
+     - Recall: 0.0000
+     - F1-Score: 0.0000
+     - AUC-ROC: 0.7222
+
+4. MELHOR MODELO (baseado em F1-Score):
+   - Modelo: XGBoost
+   - F1-Score: 0.1818
+
+5. HIPERPARÂMETROS OTIMIZADOS:
+   - Melhores parâmetros: {'learning_rate': 0.01, 'max_depth': 3, 'n_estimators': 50, 'subsample': 0.8}
+   - F1-Score (validação cruzada): 0.0000
+   - F1-Score (teste): 0.0000
+
+6. IMPORTÂNCIA DAS FEATURES:
+
+   total_ads: 0.4131
+   most_ads_hour: 0.1036
+   most_ads_day_encoded: 0.0937
+   log_total_ads: 0.0000
+   ads_por_hora: 0.3896
+   hora_categoria_encoded: 0.0000
+
+7. ANÁLISE DE CLUSTERING:
+   - Número ótimo de clusters (K-Means): 2
+   - Variância explicada por 2 componentes PCA: 70.04%
+
+8. PREVISÕES REALIZADAS:
+   - Total de previsões: 1000
+   - Usuários com alta probabilidade de conversão (>0.6): 0
+   - Usuários com baixa probabilidade de conversão (<0.2): 1000
+
+9. ARQUIVOS GERADOS:
+   Pasta 'Modelos ML':
+   - resultados_classificacao.csv - Tabela comparativa dos modelos
+   - curvas_roc.png - Curvas ROC de todos os modelos
+   - matriz_confusao_[modelo].png - Matriz de confusão do melhor modelo
+   - feature_importance_[modelo].png - Importância das features
+   - metodo_cotovelo.png - Gráfico para escolha de K no K-Means
+   - pca_clusters.png - Visualização dos clusters com PCA
+   - dados_com_previsoes.csv - Dataset completo com previsões
+   - melhor_modelo_classificacao.pkl - Modelo treinado e otimizado
+   - scaler.pkl - Scaler para padronização de novos dados
+
+   Pasta 'Modelos IA':
+   - treinamento_redes_neurais.png - Curvas de treinamento das redes neurais (se TensorFlow disponível)
+
+10. RECOMENDAÇÕES:
+    - Utilizar o modelo XGBoost para prever conversões
+    - As features mais importantes são: most_ads_hour, ads_por_hora, total_ads
+    - Segmentar usuários com base na probabilidade de conversão
+    - Investigar clusters identificados para ações de marketing direcionadas

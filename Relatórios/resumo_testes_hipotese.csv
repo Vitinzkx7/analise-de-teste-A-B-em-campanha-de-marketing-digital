@@ -1,0 +1,8 @@
+Teste,Estatística,P-valor,Significativo (α=0.05)
+Shapiro-Wilk (Normalidade),0.5156,7.0347e-46,Sim
+Teste t (Convertidos vs Não Convertidos),2.4138,3.4348e-02,Sim
+Mann-Whitney U,10642.5000,2.0786e-06,Sim
+ANOVA (Dias da Semana),2.0038,6.2543e-02,Não
+Kruskal-Wallis,19.4218,3.5075e-03,Sim
+Qui-Quadrado (Dia vs Conversão),4.6793,0.5855,Não
+Pearson (total_ads vs converted),0.2546,0.0000,Sim
